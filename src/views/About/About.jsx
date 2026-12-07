@@ -1,9 +1,14 @@
 import React, { Component } from 'react';
 import { withTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
-import ReactDisqusComments from 'react-disqus-comments';
+import ReactDisqusCommentsModule from 'react-disqus-comments';
 
 import './About.scss';
+
+// The package's CJS entry re-exports a Babel module ({ __esModule, default }).
+// Vite 8 binds a default import to the whole module.exports, so unwrap it here.
+const ReactDisqusComments =
+  ReactDisqusCommentsModule.default ?? ReactDisqusCommentsModule;
 
 class About extends Component {
   render() {
